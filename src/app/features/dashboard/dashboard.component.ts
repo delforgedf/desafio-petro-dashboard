@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { CsvParseResult, VendaAgrupada } from '../../core/models/venda.model';
+import { CsvExportService } from '../../core/services/csv-export.service';
+import { LocalStorageService } from '../../core/services/local-storage.service';
 import { VendasService } from '../../core/services/vendas.service';
 import { DetalheComponent } from './detalhe/detalhe.component';
 
@@ -10,7 +12,7 @@ import { DetalheComponent } from './detalhe/detalhe.component';
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
   produtos: VendaAgrupada[] = [];
   dadosCarregados = false;
   private filtroValor = '';
@@ -23,8 +25,18 @@ export class DashboardComponent {
 
   constructor(
     private readonly vendasService: VendasService,
-    private readonly modalService: BsModalService
+    private readonly modalService: BsModalService,
+    private readonly localStorageService: LocalStorageService,
+    private readonly csvExportService: CsvExportService
   ) {}
+
+  ngOnInit(): void {
+    const vendasPersistidas = this.localStorageService.recuperarVendas();
+
+    if (vendasPersistidas) {
+      this.aplicarVendas(vendasPersistidas);
+    }
+  }
 
   get filtro(): string {
     return this.filtroValor;
@@ -46,11 +58,13 @@ export class DashboardComponent {
       return;
     }
 
-    this.produtos = this.vendasService.agruparPorProduto(resultado.vendas);
-    this.dadosCarregados = resultado.vendas.length > 0;
-    this.totalGeral = this.vendasService.calcularTotalGeral(this.produtos);
-    this.maisVendido = this.vendasService.obterMaisVendido(this.produtos);
-    this.atualizarProdutosFiltrados();
+    this.aplicarVendas(resultado.vendas);
+    if (resultado.vendas.length) {
+      this.localStorageService.salvarVendas(resultado.vendas);
+    } else {
+      this.localStorageService.limparVendas();
+    }
+
     if (resultado.vendas.length) {
       this.mensagemTitulo = '';
       this.mensagem = `${resultado.vendas.length} registro(s) importado(s) com sucesso.`;
@@ -59,6 +73,10 @@ export class DashboardComponent {
       this.mensagem = 'Arquivo válido, mas não contém registros de venda.';
     }
     this.tipoMensagem = 'aviso';
+  }
+
+  exportarAgregados(): void {
+    this.csvExportService.exportarAgregados(this.produtosFiltrados);
   }
 
   exibirErro(mensagem: string): void {
@@ -78,6 +96,14 @@ export class DashboardComponent {
     this.produtosFiltrados = termo
       ? this.produtos.filter(({ produto }) => produto.toLocaleLowerCase().includes(termo))
       : this.produtos;
+  }
+
+  private aplicarVendas(vendas: CsvParseResult['vendas']): void {
+    this.produtos = this.vendasService.agruparPorProduto(vendas);
+    this.dadosCarregados = vendas.length > 0;
+    this.totalGeral = this.vendasService.calcularTotalGeral(this.produtos);
+    this.maisVendido = this.vendasService.obterMaisVendido(this.produtos);
+    this.atualizarProdutosFiltrados();
   }
 
   private registrarFalha(detalhe: string): void {

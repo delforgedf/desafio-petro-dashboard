@@ -22,6 +22,15 @@ describe('SalesTableComponent', () => {
     expect(filtro).toHaveBeenCalledWith('cam');
   });
 
+  it('solicita a exportação dos agregados', () => {
+    const exportar = jasmine.createSpy('exportar');
+    component.exportar.subscribe(exportar);
+
+    component.solicitarExportacao();
+
+    expect(exportar).toHaveBeenCalled();
+  });
+
   it('identifica a linha pelo produto', () => {
     expect(component.trackByProduto(0, { produto: 'Camiseta' } as any)).toBe('Camiseta');
   });

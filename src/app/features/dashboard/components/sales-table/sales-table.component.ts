@@ -12,6 +12,7 @@ export class SalesTableComponent implements OnChanges {
   @Input() filtro = '';
   @Output() readonly filtroChange = new EventEmitter<string>();
   @Output() readonly detalheSelecionado = new EventEmitter<VendaAgrupada>();
+  @Output() readonly exportar = new EventEmitter<void>();
   readonly rowsPerPageOptions = [10, 25, 50, 100];
   first = 0;
   rows = 10;
@@ -34,6 +35,10 @@ export class SalesTableComponent implements OnChanges {
 
   abrirDetalhe(produto: VendaAgrupada): void {
     this.detalheSelecionado.emit(produto);
+  }
+
+  solicitarExportacao(): void {
+    this.exportar.emit();
   }
 
   trackByProduto(_index: number, produto: VendaAgrupada): string {

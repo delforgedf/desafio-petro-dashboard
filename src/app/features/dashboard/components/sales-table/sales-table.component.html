@@ -1,6 +1,12 @@
 <app-panel>
   <app-panel-header eyebrow="Detalhamento" title="Vendas por produto">
-    <input id="filtro-produto" name="filtroProduto" pInputText type="search" [ngModel]="filtro" (ngModelChange)="atualizarFiltro($event)" placeholder="Filtrar produto" aria-label="Filtrar produto">
+    <div class="table-header-actions">
+      <input id="filtro-produto" name="filtroProduto" pInputText type="search" [ngModel]="filtro" (ngModelChange)="atualizarFiltro($event)" placeholder="Filtrar produto" aria-label="Filtrar produto">
+      <button class="export-button" type="button" [disabled]="!produtosFiltrados.length" (click)="solicitarExportacao()" aria-label="Exportar agregados filtrados para CSV">
+        <i class="pi pi-download" aria-hidden="true"></i>
+        Exportar CSV
+      </button>
+    </div>
   </app-panel-header>
 
   <p-table
@@ -10,11 +16,14 @@
     [first]="first"
     [rows]="rows"
     [rowsPerPageOptions]="rowsPerPageOptions"
+    sortField="produto"
+    [sortOrder]="1"
+    sortMode="single"
     [showCurrentPageReport]="true"
     currentPageReportTemplate="Exibindo {first} a {last} de {totalRecords} produtos"
     (onPage)="alterarPagina($event)"
     responsiveLayout="scroll">
-    <ng-template pTemplate="header"><tr><th>Produto</th><th>Quantidade</th><th>Valor total</th><th>Ações</th></tr></ng-template>
+    <ng-template pTemplate="header"><tr><th pSortableColumn="produto">Produto <p-sortIcon field="produto"></p-sortIcon></th><th pSortableColumn="quantidade">Quantidade <p-sortIcon field="quantidade"></p-sortIcon></th><th pSortableColumn="valorTotal">Valor total <p-sortIcon field="valorTotal"></p-sortIcon></th><th>Ações</th></tr></ng-template>
     <ng-template pTemplate="body" let-produto>
       <tr>
         <td>{{ produto.produto }}</td>

@@ -19,7 +19,8 @@
         [produtosFiltrados]="produtosFiltrados"
         [filtro]="filtro"
         (filtroChange)="atualizarFiltro($event)"
-        (detalheSelecionado)="abrirDetalhe($event)">
+        (detalheSelecionado)="abrirDetalhe($event)"
+        (exportar)="exportarAgregados()">
       </app-sales-table>
     </section>
 

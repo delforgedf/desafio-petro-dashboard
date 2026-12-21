@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { DashboardComponent } from './dashboard.component';
+import { CsvExportService } from '../../core/services/csv-export.service';
+import { LocalStorageService } from '../../core/services/local-storage.service';
 import { VendasService } from '../../core/services/vendas.service';
 
 describe('DashboardComponent', () => {
@@ -12,6 +14,12 @@ describe('DashboardComponent', () => {
       declarations: [DashboardComponent],
       providers: [
         VendasService,
+        { provide: LocalStorageService, useValue: {
+          salvarVendas: jasmine.createSpy('salvarVendas'),
+          recuperarVendas: jasmine.createSpy('recuperarVendas').and.returnValue(null),
+          limparVendas: jasmine.createSpy('limparVendas')
+        } },
+        { provide: CsvExportService, useValue: { exportarAgregados: jasmine.createSpy('exportarAgregados') } },
         { provide: BsModalService, useValue: { show: jasmine.createSpy('show') } }
       ]
     });
@@ -56,6 +64,38 @@ describe('DashboardComponent', () => {
     });
 
     expect(component.dadosCarregados).toBeTrue();
+  });
+
+  it('persiste registros válidos e limpa a persistência para CSV vazio', () => {
+    const storage = TestBed.inject(LocalStorageService) as jasmine.SpyObj<LocalStorageService>;
+
+    component.atualizarDados({
+      vendas: [{ produto: 'Camiseta', quantidade: 1, precoUnitario: 10 }],
+      erros: []
+    });
+    component.atualizarDados({ vendas: [], erros: [] });
+
+    expect(storage.salvarVendas).toHaveBeenCalledWith([{ produto: 'Camiseta', quantidade: 1, precoUnitario: 10 }]);
+    expect(storage.limparVendas).toHaveBeenCalled();
+  });
+
+  it('restaura os registros persistidos ao inicializar', () => {
+    const storage = TestBed.inject(LocalStorageService) as jasmine.SpyObj<LocalStorageService>;
+    storage.recuperarVendas.and.returnValue([{ produto: 'Camiseta', quantidade: 2, precoUnitario: 10 }]);
+
+    component.ngOnInit();
+
+    expect(component.dadosCarregados).toBeTrue();
+    expect(component.produtos[0].produto).toBe('Camiseta');
+  });
+
+  it('exporta os agregados atualmente filtrados', () => {
+    const exporter = TestBed.inject(CsvExportService) as jasmine.SpyObj<CsvExportService>;
+    component.produtosFiltrados = [{ produto: 'Camiseta', quantidade: 2, valorTotal: 20, vendas: [] }];
+
+    component.exportarAgregados();
+
+    expect(exporter.exportarAgregados).toHaveBeenCalledWith(component.produtosFiltrados);
   });
 
   it('mantém os dados anteriores quando o novo CSV possui linhas inválidas', () => {

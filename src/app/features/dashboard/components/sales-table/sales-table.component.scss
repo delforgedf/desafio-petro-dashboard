@@ -1,4 +1,8 @@
 :host { display: block; min-width: 0; }
+.table-header-actions { display: flex; align-items: center; gap: 10px; }
+.export-button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #1f6f8b; border-radius: 8px; color: #1f6f8b; background: #fff; cursor: pointer; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.export-button:hover:not(:disabled), .export-button:focus-visible:not(:disabled) { color: #155e75; background: #e8f5f8; }
+.export-button:disabled { border-color: #cbd5e1; color: #9aaabd; background: #f8fafc; cursor: not-allowed; }
 :host ::ng-deep .p-datatable { width: 100%; }
 :host ::ng-deep .p-datatable-wrapper { width: 100%; max-width: 100%; overflow-x: auto; }
 :host ::ng-deep .p-datatable table { width: 100%; min-width: 0; table-layout: fixed; }
@@ -15,3 +19,4 @@
 .detail-button i { font-size: 14px; }
 .detail-button:hover, .detail-button:focus-visible { color: #155e75; background: #e8f5f8; }
 @media (prefers-reduced-motion: reduce) { :host ::ng-deep .p-datatable .p-datatable-tbody > tr { transition: none; } }
+@media (max-width: 560px) { .table-header-actions { align-items: stretch; flex-direction: column; width: 100%; } .table-header-actions input, .export-button { width: 100%; } .export-button { justify-content: center; } }

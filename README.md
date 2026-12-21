@@ -72,6 +72,22 @@ As credenciais são somente demonstrativas; o frontend não substitui autentica�
 - Usuário: `admin@petro.local`
 - Senha: `admin123`
 
+## Upload e componentes
+
+O upload fica em `src/app/features/dashboard/upload/`:
+
+- `upload.component.html`: seletor acessível do CSV, estado de leitura e download da planilha modelo.
+- `upload.component.ts`: leitura do arquivo com `FileReader` e emissão do resultado para o dashboard.
+
+O `VendasService`, em `src/app/core/services/vendas.service.ts`, valida o conteúdo, faz o parsing e agrupa as vendas por produto. O `DashboardComponent` coordena o estado e apresenta os resultados usando:
+
+- `SalesChartComponent`: gráfico de quantidade por produto.
+- `SalesTableComponent`: tabela filtrável, ordenável, paginada e exportável.
+- `DetalheComponent`: detalhes das vendas de um produto.
+- componentes de `src/app/shared/`: cards, painéis, feedback, tooltip, cabeçalho e rodapé reutilizáveis.
+
+O gráfico e a tabela são renderizados depois de uma importação válida.
+
 ## Organização do código
 
 - `src/app/core`: modelos, serviços e guardas de domínio; contém código ativo e não deve ser removida.
