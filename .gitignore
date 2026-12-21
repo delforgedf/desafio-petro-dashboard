@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+coverage/
+.DS_Store
+npm-debug.log*
+docs/
+AGENTS.md
+desafio_frontend_dashboard_py (1) (1).pdf
+docs/

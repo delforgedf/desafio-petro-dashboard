@@ -1,0 +1,21 @@
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(135deg, #102a43, #1f6f8b); }
+.login-card { width: min(100%, 420px); padding: 40px; border-radius: 20px; background: #fff; box-shadow: 0 24px 64px rgba(8, 32, 58, .24); }
+.brand-mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 24px; border-radius: 14px; color: #fff; background: #1f6f8b; font-weight: 800; font-size: 24px; }
+.eyebrow { margin: 0 0 8px; color: #1f6f8b; font-weight: 700; }
+h1 { margin: 0; font-size: 30px; }
+.subtitle { color: #486581; line-height: 1.5; }
+form { display: grid; gap: 8px; margin-top: 28px; }
+label { margin-top: 10px; font-weight: 600; }
+input { padding: 12px 14px; border: 1px solid #bcccdc; border-radius: 8px; }
+input:focus { outline: 3px solid rgba(31, 111, 139, .18); border-color: #1f6f8b; }
+button { margin-top: 16px; padding: 13px; border: 0; border-radius: 8px; color: #fff; background: #1f6f8b; cursor: pointer; font-weight: 700; }
+button:disabled { opacity: .6; cursor: wait; }
+.field-error, .alert-error { color: #b42318; }
+.alert-error { padding: 10px; margin-top: 12px; border-radius: 8px; background: #fff1f0; }
+.demo-hint { margin: 24px 0 0; color: #486581; font-size: 12px; }
+@media (max-width: 480px) {
+  .login-page { padding: 12px; }
+  .login-card { padding: 28px 22px; border-radius: 14px; }
+  h1 { font-size: 26px; }
+}
+

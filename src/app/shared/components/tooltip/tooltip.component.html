@@ -1,0 +1,4 @@
+<span class="tooltip-container">
+  <ng-content></ng-content>
+  <span class="tooltip-content" [class.visible]="visivel" [class.below]="top > 0 && top <= 56" [style.top.px]="top" [style.left.px]="left" [id]="tooltipId" role="tooltip">{{ text }}</span>
+</span>

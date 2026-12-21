@@ -1,0 +1,5 @@
+.panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.panel-heading h2 { margin: 4px 0 0; color: #102a43; font-size: 20px; line-height: 1.2; }
+.panel-heading p { margin: 0; }
+.panel-heading input { width: 180px; }
+@media (max-width: 560px) { .panel-heading { align-items: stretch; flex-direction: column; } .panel-heading input { width: 100%; } }

@@ -1,0 +1,34 @@
+<app-panel>
+  <app-panel-header eyebrow="Detalhamento" title="Vendas por produto">
+    <input id="filtro-produto" name="filtroProduto" pInputText type="search" [ngModel]="filtro" (ngModelChange)="atualizarFiltro($event)" placeholder="Filtrar produto" aria-label="Filtrar produto">
+  </app-panel-header>
+
+  <p-table
+    [value]="produtosFiltrados"
+    [rowTrackBy]="trackByProduto"
+    [paginator]="true"
+    [first]="first"
+    [rows]="rows"
+    [rowsPerPageOptions]="rowsPerPageOptions"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Exibindo {first} a {last} de {totalRecords} produtos"
+    (onPage)="alterarPagina($event)"
+    responsiveLayout="scroll">
+    <ng-template pTemplate="header"><tr><th>Produto</th><th>Quantidade</th><th>Valor total</th><th>Ações</th></tr></ng-template>
+    <ng-template pTemplate="body" let-produto>
+      <tr>
+        <td>{{ produto.produto }}</td>
+        <td>{{ produto.quantidade }}</td>
+        <td>{{ produto.valorTotal | currencyBr }}</td>
+        <td>
+          <app-tooltip #detailsTooltip text="Ver detalhes">
+            <button class="detail-button" type="button" (click)="abrirDetalhe(produto)" [attr.aria-label]="'Ver detalhes de ' + produto.produto" [attr.aria-describedby]="detailsTooltip.tooltipId">
+              <i class="pi pi-eye" aria-hidden="true"></i>
+            </button>
+          </app-tooltip>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage"><tr><td colspan="4">Importe um CSV para visualizar os dados.</td></tr></ng-template>
+  </p-table>
+</app-panel>

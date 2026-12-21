@@ -1,0 +1,9 @@
+<app-panel>
+  <app-panel-header eyebrow="Performance" title="Quantidade por produto"></app-panel-header>
+  <p class="chart-note" *ngIf="produtos.length > limiteGrafico">
+    Exibindo os 20 produtos com maior quantidade. Consulte a tabela para ver todos.
+  </p>
+  <div class="chart-container" [style.height.px]="alturaGrafico">
+    <p-chart type="bar" [data]="chartData" [options]="chartOptions"></p-chart>
+  </div>
+</app-panel>

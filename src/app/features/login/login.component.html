@@ -1,0 +1,28 @@
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="brand-mark" aria-hidden="true">P</div>
+    <p class="eyebrow">Petro Dashboard</p>
+    <h1 id="login-title">Acesse sua conta</h1>
+    <p class="subtitle">Entre para acompanhar o desempenho das suas vendas.</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="entrar()" novalidate>
+      <label for="usuario">E-mail</label>
+      <input id="usuario" type="email" formControlName="usuario" autocomplete="username" aria-label="E-mail">
+      <small class="field-error" *ngIf="formulario.controls['usuario'].touched && formulario.controls['usuario'].invalid">
+        Informe um e-mail válido.
+      </small>
+
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" formControlName="senha" autocomplete="current-password" aria-label="Senha">
+      <small class="field-error" *ngIf="formulario.controls['senha'].touched && formulario.controls['senha'].invalid">
+        A senha deve ter pelo menos 6 caracteres.
+      </small>
+
+      <div class="alert-error" role="alert" *ngIf="erro">{{ erro }}</div>
+      <button type="submit" [disabled]="enviando">{{ enviando ? 'Entrando...' : 'Entrar' }}</button>
+    </form>
+
+    <p class="demo-hint">Acesso de demonstração configurado no environment.</p>
+  </section>
+</main>
+

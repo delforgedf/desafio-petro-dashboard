@@ -1,0 +1,29 @@
+<div class="admin-shell">
+  <app-side-menu></app-side-menu>
+
+  <main class="dashboard-content">
+    <app-page-header eyebrow="Visão geral" title="Dashboard de vendas"></app-page-header>
+    <app-upload (arquivoProcessado)="atualizarDados($event)" (erro)="exibirErro($event)"></app-upload>
+
+    <app-feedback-message *ngIf="mensagem" [title]="mensagemTitulo" [message]="mensagem" [type]="tipoMensagem === 'erro' ? 'error' : 'warning'"></app-feedback-message>
+
+    <section class="summary-grid" aria-label="Indicadores de vendas" *ngIf="dadosCarregados">
+      <app-metric-card label="Total geral" [value]="totalGeral | currencyBr"></app-metric-card>
+      <app-metric-card label="Produto mais vendido" [value]="maisVendido?.produto || '—'"></app-metric-card>
+      <app-metric-card label="Produtos cadastrados" [value]="produtos.length"></app-metric-card>
+    </section>
+
+    <section class="content-grid" *ngIf="dadosCarregados">
+      <app-sales-chart [produtos]="produtos"></app-sales-chart>
+      <app-sales-table
+        [produtosFiltrados]="produtosFiltrados"
+        [filtro]="filtro"
+        (filtroChange)="atualizarFiltro($event)"
+        (detalheSelecionado)="abrirDetalhe($event)">
+      </app-sales-table>
+    </section>
+
+    <app-page-footer></app-page-footer>
+  </main>
+</div>
+

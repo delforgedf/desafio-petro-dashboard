@@ -1,0 +1,5 @@
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: #486581; font-size: 13px; }
+h1 { margin: 0; color: #102a43; font-size: 28px; }
+@media (max-width: 900px) { .page-header { padding-right: 64px; } }
+@media (max-width: 560px) { .page-header { align-items: flex-start; flex-direction: column; margin-bottom: 20px; } h1 { font-size: 24px; } }

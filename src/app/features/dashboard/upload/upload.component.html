@@ -1,0 +1,16 @@
+<section class="upload-card" aria-labelledby="upload-title">
+  <div>
+    <p class="eyebrow">Importação</p>
+    <h2 id="upload-title">Atualize seus dados</h2>
+    <p>Envie o CSV de vendas para atualizar os indicadores.</p>
+    <a class="template-link" href="assets/exemplos/vendas-modelo.csv" download="vendas-modelo.csv" aria-label="Baixar planilha modelo de vendas">
+      Baixar planilha modelo
+    </a>
+  </div>
+  <label class="upload-button" for="csv-upload">
+    <i class="pi pi-upload" aria-hidden="true"></i>
+    {{ lendo ? 'Lendo arquivo...' : 'Selecionar CSV' }}
+    <input id="csv-upload" type="file" accept=".csv,text/csv" (change)="selecionarArquivo($event)" [disabled]="lendo" aria-label="Selecionar arquivo CSV">
+  </label>
+</section>
+

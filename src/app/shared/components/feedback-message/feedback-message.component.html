@@ -1,0 +1,4 @@
+<div class="feedback-message" [class]="'feedback-' + type" [attr.role]="liveRole" [attr.aria-live]="type === 'error' ? 'assertive' : 'polite'">
+  <strong class="feedback-title" *ngIf="title">{{ title }}</strong>
+  <span>{{ message }}</span>
+</div>
